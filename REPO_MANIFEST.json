@@ -1,0 +1,10 @@
+{
+  "name": "quant-calendar",
+  "brand": "QuantCalendar",
+  "domain": "calendar.quantrinity.in",
+  "upstream": "https://github.com/tchapi/davis",
+  "upstream_license": "MIT",
+  "ports": {
+    "web": 8089
+  }
+}

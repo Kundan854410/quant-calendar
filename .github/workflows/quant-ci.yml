@@ -1,0 +1,64 @@
+name: Quant CI
+
+on:
+  push:
+    branches:
+      - main
+      - 'feat/**'
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  repo-checks:
+    name: Manifest and license files
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Require LICENSE and NOTICES.txt
+        run: |
+          for f in LICENSE NOTICES.txt; do
+            if [ ! -s "$f" ]; then
+              echo "::error::$f is missing or empty"
+              exit 1
+            fi
+          done
+
+      - name: Validate REPO_MANIFEST.json
+        run: |
+          python3 - <<'EOF'
+          import json, sys
+          with open("REPO_MANIFEST.json", encoding="utf-8") as fh:
+              m = json.load(fh)
+          required = ["name", "brand", "domain", "upstream", "upstream_license", "ports"]
+          missing = [k for k in required if k not in m]
+          if missing:
+              sys.exit(f"REPO_MANIFEST.json missing keys: {missing}")
+          if not isinstance(m["ports"], dict) or not isinstance(m["ports"].get("web"), int):
+              sys.exit("REPO_MANIFEST.json ports.web must be an integer")
+          print("REPO_MANIFEST.json OK")
+          EOF
+
+  php-checks:
+    name: Composer validate and PHP lint
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: composer:v2
+          coverage: none
+
+      - name: composer validate
+        run: composer validate --no-check-publish
+
+      - name: php -l on src/
+        run: |
+          find src -type f -name '*.php' -print0 | xargs -0 -n1 php -l

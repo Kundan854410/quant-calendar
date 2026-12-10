@@ -7,7 +7,7 @@
     <body>
       <trans-unit id="poqANwU" resname="davis">
         <source>davis</source>
-        <target>Davis</target>
+        <target>QuantCalendar</target>
       </trans-unit>
       <trans-unit id="IRk0vUS" resname="enabled">
         <source>enabled</source>
@@ -683,7 +683,7 @@
       </trans-unit>
       <trans-unit id="dbg018" resname="diagnostics.environment.fix">
         <source>diagnostics.environment.fix</source>
-        <target>Davis is not running in production mode. Set APP_ENV to prod, otherwise debugging tools run on every request and errors are shown to visitors.</target>
+        <target>QuantCalendar is not running in production mode. Set APP_ENV to prod, otherwise debugging tools run on every request and errors are shown to visitors.</target>
       </trans-unit>
       <trans-unit id="dbg019" resname="diagnostics.timezone">
         <source>diagnostics.timezone</source>
@@ -759,7 +759,7 @@
       </trans-unit>
       <trans-unit id="dbg037" resname="diagnostics.invite_address.fix">
         <source>diagnostics.invite_address.fix</source>
-        <target>CalDAV is enabled but no sender address is configured, so Davis sends no invitation at all.</target>
+        <target>CalDAV is enabled but no sender address is configured, so QuantCalendar sends no invitation at all.</target>
       </trans-unit>
       <trans-unit id="dbg038" resname="diagnostics.mailer">
         <source>diagnostics.mailer</source>
@@ -987,7 +987,7 @@
       </trans-unit>
       <trans-unit id="dbghlp1" resname="diagnostics.accounts_without_email.help">
         <source>diagnostics.accounts_without_email.help</source>
-        <target>An account with no email address never sends an invitation, because the address is what Davis matches against the event organiser. Each account's address has to be the one its calendar client sends.</target>
+        <target>An account with no email address never sends an invitation, because the address is what QuantCalendar matches against the event organiser. Each account's address has to be the one its calendar client sends.</target>
       </trans-unit>
       <trans-unit id="dbgupd0" resname="diagnostics.update">
         <source>diagnostics.update</source>
@@ -995,7 +995,7 @@
       </trans-unit>
       <trans-unit id="dbgupd1" resname="diagnostics.update.disabled">
         <source>diagnostics.update.disabled</source>
-        <target>Davis does not phone home. Set UPDATE_CHECK_ENABLED=true to have this page ask GitHub, at most once a day, whether a newer release exists.</target>
+        <target>QuantCalendar does not phone home. Set UPDATE_CHECK_ENABLED=true to have this page ask GitHub, at most once a day, whether a newer release exists.</target>
       </trans-unit>
       <trans-unit id="dbgupd2" resname="diagnostics.update.available">
         <source>diagnostics.update.available</source>
